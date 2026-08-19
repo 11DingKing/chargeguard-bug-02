@@ -7,11 +7,13 @@ import (
 )
 
 func RunTask(ctx context.Context, steps int) error {
-	workCtx := context.Background()
+	if steps <= 0 {
+		return nil
+	}
 	for i := 0; i < steps; i++ {
 		select {
-		case <-workCtx.Done():
-			return fmt.Errorf("task cancelled: %w", workCtx.Err())
+		case <-ctx.Done():
+			return fmt.Errorf("task cancelled: %w", ctx.Err())
 		case <-time.After(time.Millisecond):
 		}
 	}
